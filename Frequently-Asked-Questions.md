@@ -44,7 +44,7 @@ Summary of supported CARLA features.
 | Spawning EgoVehicle | :x: | Supposed to be already-spawned in map. Persistence. |
 | Destroying EgoVehicle | :x: | Supposed to always be alive in map. Persistence. |
 | EgoVehicle Carla AI Autopilot | :heavy_check_mark: | |
-| ScenarioRunner `--route` | :heavy_check_mark: | |
+| ScenarioRunner `--route` | :heavy_check_mark: | The way we've been using ScenarioRunner so far |
 | ScenarioRunner `--scenario` | :x: | Not implemented yet |
 | ScenarioRunner `--agent` | :x: | Not implemented yet |
 
@@ -55,35 +55,41 @@ Summary of supported CARLA features.
 
 The following `PythonAPI` scripts have been tested and should work with DReyeVR:
 
+(:heavy_check_mark: = YES, :white_check_mark: = sort of, :grey_question: = Unsure, :x: = NO)
+
 | Script | Supported? | Notes |
 | --- | --- | --- |
-| `automatic_control.py` | :x: | |
-| `client_bounding_boxes.py` | :x: | |
-| `draw_skeleton.py` | :x: | |
-| `dynamic_weather.py` | :heavy_check_mark: | |
-| `generate_traffic.py` | :x: | |
-| `lidar_to_camera.py` | :x: | |
-| `manual_control.py` | :x: | should never need this, manual control is done through the server |
-| `manual_control_carsim.py` | :x: | |
-| `manual_control_chrono.py` | :x: | |
-| `manual_control_steeringwheel.py` | :x: | |
-| `no_rendering_mode.py` | :white_check_mark: | should instead use `schematic_mode.py` which is our DReyeVR wrapper around `no_rendering_mode.py` |
-| `open3d_lidar.py` | :x: | |
-| `sensor_synchronization.py` | :x: | |
-| `show_recorder_actors_blocked.py` | :white_check_mark: | |
-| `show_recorder_collisions.py` | :heavy_check_mark: | |
-| `show_recorder_file_info.py` | :heavy_check_mark: | |
-| `start_recording.py` | :heavy_check_mark: | |
-| `start_replaying.py` | :heavy_check_mark: | |
-| `synchronous_mode.py` | :x: | |
-| `tutorial.py` | :x: | |
-| `vehicle_gallery.py` | :x: | |
-| `vehicle_physics.py` | :x: | |
-| `visualize_multiple_sensors.py` | :x: | |
 | `DReyeVR_AI.py` | :heavy_check_mark: | Example with the DReyeVR autopilot |
 | `DReyeVR_logging.py` | :heavy_check_mark: | Log the DReyeVR EgoSensor data in real time |
 | `schematic_mode.py` | :heavy_check_mark: | Like `no_rendering_mode.py` but with EyeTracker visualization |
 | `schematic_mode.py` | :heavy_check_mark: | Like `no_rendering_mode.py` but with EyeTracker visualization |
+| `scenario_runner.py --route` | :heavy_check_mark: | |
+| `scenario_runner.py --scenario` | :x: | Not implemented |
+| `scenario_runner.py --agent` | :x: | Not implemented |
+| `show_recorder_collisions.py` | :heavy_check_mark: | |
+| `show_recorder_file_info.py` | :heavy_check_mark: | |
+| `start_recording.py` | :heavy_check_mark: | |
+| `start_replaying.py` | :heavy_check_mark: | |
+| `dynamic_weather.py` | :heavy_check_mark: | |
+| `no_rendering_mode.py` | :white_check_mark: | should instead use `schematic_mode.py` which is our DReyeVR wrapper around `no_rendering_mode.py` |
+| `show_recorder_actors_blocked.py` | :white_check_mark: | |
+| `automatic_control.py` | :x: | Use `DReyeVR_AI.py` |
+| `client_bounding_boxes.py` | :grey_question: | |
+| `draw_skeleton.py` | :grey_question: | |
+| `generate_traffic.py` | :grey_question: | |
+| `lidar_to_camera.py` | :grey_question: | |
+| `manual_control.py` | :x: | should never need this, manual control is done through the server |
+| `manual_control_carsim.py` | :x: | |
+| `manual_control_chrono.py` | :x: | |
+| `manual_control_steeringwheel.py` | :x: | |
+| `open3d_lidar.py` | :grey_question: | |
+| `sensor_synchronization.py` | :grey_question: | |
+| `synchronous_mode.py` | :grey_question: | |
+| `tutorial.py` | :x: | Spawns another EgoVehicle |
+| `vehicle_gallery.py` | :x: | |
+| `vehicle_physics.py` | :grey_question: | |
+| `visualize_multiple_sensors.py` | :grey_question: | |
+
 
 ***
 

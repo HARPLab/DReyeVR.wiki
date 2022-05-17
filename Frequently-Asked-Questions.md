@@ -6,6 +6,9 @@ Most of the issues with DReyeVR installation and usage are listed here. If this 
 
 ## What is the Ego-Vehicle and Ego-Sensor?
 
+<details>
+<summary> Show answer </summary>
+
 Like [Carla](https://carla.readthedocs.io/en/0.9.13/tuto_G_retrieve_data/#set-the-ego-vehicle), we use the notion of "ego-vehicle" to differentiate the AI-controlled vehicles from the player-driven vehicle. When you first start DReyeVR, you spawn in the world in a vehicle, this is the [`EgoVehicle`](https://github.com/HARPLab/DReyeVR/blob/main/DReyeVR/EgoVehicle.cpp). 
 
 In addition to the EgoVehicle, we use a "DReyeVR-sensor" which we call the [`EgoSensor`](https://github.com/HARPLab/DReyeVR/blob/main/DReyeVR/EgoSensor.cpp) that inherits from a [Carla sensor](https://carla.readthedocs.io/en/0.9.13/ref_sensors/) but with features specific for DReyeVR. Our Ego-sensor tracks data such as user-inputs (keyboard/mouse/steering wheel), VR HMD orientation and location (6 dof), first-person camera frame captures, and of course the eye-tracker sensor. The underlying data structures used throughout the EgoSensor are defined in [DReyeVRData.h](https://github.com/HARPLab/DReyeVR/blob/main/Carla/Sensor/DReyeVRData.h), specifically in `struct DReyeVR::AggregateData`.
@@ -13,8 +16,13 @@ In addition to the EgoVehicle, we use a "DReyeVR-sensor" which we call the [`Ego
 TL;DR: The **EgoVehicle** is the player-controlled vehicle, the **EgoSensor** is a sensor that contains all the core DReyeVR data we care about tracking in real time. 
 
 ***
+</details>
+
 
 ## What CARLA features are working in DReyeVR?
+
+<details>
+<summary> Show answer </summary>
 
 Since the DReyeVR `EgoVehicle` inherits from an [`ACarlaWheeledVehicle`](https://github.com/carla-simulator/carla/blob/master/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Vehicle/CarlaWheeledVehicle.h), most of the standard CARLA vehicle features work out of the box. We needed to modify the recorder/replayer so all features of our `EgoSensor` are accurately recorder/replayed (such as HMD location/rotation, eye tracker data, user inputs, etc.). 
 
@@ -50,8 +58,12 @@ Summary of supported CARLA features.
 
 
 ***
+</details>
 
 ## What PythonAPI scripts have been tested with DReyeVR?
+
+<details>
+<summary> Show answer </summary>
 
 The following `PythonAPI` scripts have been tested and should work with DReyeVR:
 
@@ -92,8 +104,12 @@ The following `PythonAPI` scripts have been tested and should work with DReyeVR:
 
 
 ***
+</details>
 
 ## How do I change the ego-vehicle mesh?
+
+<details>
+<summary> Show answer </summary>
 
 Currently we use the `BP_TeslaM3` mesh provided by Carla for our EgoVehicle because the mesh has highly detailed internals and has good proportions for our use case. 
 
@@ -107,7 +123,12 @@ However, you will need to modify some soft-coded defaults that we tuned for our 
 
 ***
 
+</details>
+
 ## `ModuleNotFoundError: No module named 'DReyeVR_utils'`
+
+<details>
+<summary> Show answer </summary>
 
 This happens when running DReyeVR-specific `PythonAPI` scripts and your Python install can't find [`DReyeVR_utils.py`](https://github.com/HARPLab/DReyeVR/blob/main/PythonAPI/DReyeVR_utils.py)
 
@@ -139,7 +160,12 @@ Related issue(s): [#16](https://github.com/HARPLab/DReyeVR/issues/16)
 
 ***
 
+</details>
+
 ## `make: *** No rule to make target 'install'.  Stop.`
+
+<details>
+<summary> Show answer </summary>
 
 This is likely the case if you are running `make install` from inside the `Carla` directory. 
 
@@ -149,7 +175,12 @@ Related issue(s): [#7](https://github.com/HARPLab/DReyeVR/issues/7).
 
 ***
 
+</details>
+
 ## `Assertion failed: px != 0, file shared_ptr.hpp`
+
+<details>
+<summary> Show answer </summary>
 
 This might show up when you are running a `PythonAPI` script after installing DReyeVR if you haven't re-run the `make PythonAPI` command.
 
@@ -168,9 +199,14 @@ Related issues(s): [#12](https://github.com/HARPLab/DReyeVR/issues/12)
 
 ***
 
+</details>
+
 ## `error: invalid command 'bdist_wheel'`
 
-This occurs when you are building PythonAPI and although it might say
+<details>
+<summary> Show answer </summary>
+
+This occurs when you are building PythonAPI and the output contains:
 
 ```
 error: invalid command 'bdist_wheel'
@@ -178,11 +214,13 @@ error: invalid command 'bdist_wheel'
 -[BuildPythonAPI]: Carla lib for python has been successfully installed in "..."!
 ```
 
-And (thanks to [@SteadyBits](https://github.com/SteadyBits)!) you should ensure `wheel` is installed via `pip install wheel`. You can check the `PYTHONPATH` to see if the `wheel` package is installed. 
+Although the log `[BuildPythonAPI]` says "successfuly installed", this is a (carla) bug and the installation actually failed as described with `error` above. You should make sure no error messages have occured in your build log.
+
+(Thanks to [@SteadyBits](https://github.com/SteadyBits) for the answer!) You should ensure `wheel` is installed via `pip install wheel`. You can check the `PYTHONPATH` to see if the `wheel` package is installed. 
 
 Then rebuilding the PythonAPI (`make PythonAPI`) should succeed without the `error: invalid command` message.
 
 Related issue(s): [#19](https://github.com/HARPLab/DReyeVR/issues/19#issuecomment-1118695739)
 
 ***
-
+</details>

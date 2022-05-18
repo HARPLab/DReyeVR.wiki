@@ -125,6 +125,52 @@ However, you will need to modify some soft-coded defaults that we tuned for our 
 
 </details>
 
+## How do I change the DReyeVR files once installed?
+
+<details>
+<summary> Show answer </summary>
+
+Once DReyeVR is installed (see [`make install`](https://github.com/HARPLab/DReyeVR/tree/main/Scripts#make-install)), it lives in your CARLA directory as source files that work nicely with CARLA & UE4. 
+
+You can find where the files in this DReyeVR repo are placed in the CARLA repo by reading our [correspondences files](https://github.com/HARPLab/DReyeVR/tree/main/Scripts/Paths).
+
+For example, if I wanted to edit the `EgoVehicle.cpp` file, I would do so in `/PATH/TO/CARLA/Unreal/CarlaUE4/Source/CarlaUE4/DReyeVR/EgoVehicle.cpp`. Ignore any intermediate or generated files as those are effectively cached and will be regenerated. 
+
+This is the same procedure for any files, including the DReyeVR [params](https://github.com/HARPLab/DReyeVR/blob/main/Configs/DReyeVRConfig.ini), PythonAPI files, ScenarioRunner, etc.
+
+Another option is simply to modify all the DReyeVR files in the DReyeVR repo itself, then run `make install` again to overwrite the old files.
+
+***
+
+</details>
+
+
+## Having problems with logitech hardware...
+
+<details>
+<summary> Show answer </summary>
+
+First, you should verify that your logitech racing hardware is supported by the [LogitechWheelPlugin](https://github.com/HARPLab/LogitechWheelPlugin) we use (Supported devices denoted in the README). 
+
+Now that you've verified you have supposedly compatible hardware, we recommend using the [Logitech G Hub](https://www.logitechg.com/en-us/innovation/g-hub.html) and ensuring your hardware is detected by the OS.
+
+If your hardware is doing something wrong when in DReyeVR (or seemingly nothing at all) then try enabling the Logitech-verbose-logging mode in the UE4 editor by modifying the param `LogUpdates` to `True` (in the `[Hardware]` section of the [config file](https://github.com/HARPLab/DReyeVR/blob/main/Configs/DReyeVRConfig.ini)).
+
+With this verbose-logging enabled, run `make launch` again to open Carla in the UE4-editor. Open `Window -> Developer Tools -> Ourput Log` to see all the logs from the level. Run the level and ensure one of these strings are printed:
+```
+# is detected
+Found a Logitech device (XYZ) connected on input 0
+
+# not detected
+Could not find Logitech device connected on input 0
+```
+
+You should also read the logs which now will print on every tick whether or not it detects a state change such as a button press, axis rotation, or pedal depression. If those are still detected but the system is not responding, make an issue and let us know :)
+
+***
+
+</details>
+
 ## `ModuleNotFoundError: No module named 'DReyeVR_utils'`
 
 <details>

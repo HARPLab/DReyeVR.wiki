@@ -156,7 +156,7 @@ Now that you've verified you have supposedly compatible hardware, we recommend u
 
 If your hardware is doing something wrong when in DReyeVR (or seemingly nothing at all) then try enabling the Logitech-verbose-logging mode in the UE4 editor by modifying the param `LogUpdates` to `True` (in the `[Hardware]` section of the [config file](https://github.com/HARPLab/DReyeVR/blob/main/Configs/DReyeVRConfig.ini)).
 
-With this verbose-logging enabled, run `make launch` again to open Carla in the UE4-editor. Open `Window -> Developer Tools -> Ourput Log` to see all the logs from the level. Run the level and ensure one of these strings are printed:
+With this verbose-logging enabled, run `make launch` again to open Carla in the UE4-editor. Open `Window -> Developer Tools -> Output Log` to see all the logs from the level. Run the level and ensure one of these strings are printed:
 ```
 # is detected
 Found a Logitech device (XYZ) connected on input 0
